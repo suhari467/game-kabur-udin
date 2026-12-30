@@ -490,7 +490,7 @@ const TOKOH = [
 ];
 function muka(r, y, dz = 0) { // dz: majukan wajah kalau kulit kepala lebih ke depan
   for (const k of [-1, 1]) { r.bola(.075, k * .13, y + .02, -.3 + dz, '#fff', { s: [1, 1.2, .5], n: 8 }); r.bola(.045, k * .125, y + .01, -.335 + dz, '#1a1a1a', { s: [1, 1.2, .5], n: 7 }); r.kotak(.13, .03, .03, k * .13, y + .13, -.31 + dz, '#2a1a10', { r: [0, 0, k * (r.marah ? .3 : -.2)] }); r.bola(.08, k * .34, y - .02, 0, r.kulit, { n: 7, m: 6 }); }
-  r.bola(.045, 0, y - .07, -.35 + dz, r.kulit2, { n: 6, m: 5 }); r.kotak(.17, .06, .04, 0, y - .19, -.295 + dz, '#fff'); r.kotak(.21, .025, .05, 0, y - .135, -.3 + dz, '#7a2f22');
+  r.bola(.045, 0, y - .07, -.35 + dz, r.kulit2, { n: 6, m: 5 }); r.kotak(.2, .1, .04, 0, y - .22, -.285 + dz, '#7a2f22'); r.kotak(.17, .045, .04, 0, y - .175, -.292 + dz, '#fff');
 }
 /* Tokoh menghadap -z. Mengembalikan simpul-simpul yang digerakkan oleh game. */
 function buatTokoh(k, mat) {
