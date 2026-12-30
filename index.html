@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kabur, Udin!</title>
+<meta name="claude:search" content="Kabur, Udin! adalah game lari 3D tanpa akhir (endless runner) bernuansa Indonesia, mirip Subway Surfers. Pemain menggeser, melompat, dan berseluncur menghindari angkot, gerobak bakso, portal RT, dan jemuran sambil dikejar Pak RT lewat kampung, kota, sawah, dan pantai Bali. Ada koin rupiah, layangan, sandal jepit, jamu, kuda lumping, toko tokoh, dan misi. Dimainkan dengan usapan jari atau keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Chango&display=swap">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="layar" aria-label="Arena permainan Kabur, Udin!"></canvas>
+<div id="kilat"></div>
+
+<div id="hud" hidden>
+  <div class="kiri">
+    <button id="jeda" class="bulat" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <div id="kuda" role="button" aria-label="Pakai kuda lumping"><img alt=""><b id="nkuda">0</b></div>
+  </div>
+  <div class="kanan">
+    <div id="skor"><i id="kali">x1</i><b id="nskor">0</b></div>
+    <div id="duit"><img alt=""><b id="nduit">Rp0</b></div>
+  </div>
+  <div id="kata" aria-label="Huruf MERDEKA"></div>
+  <div id="daya"></div>
+</div>
+<div id="spanduk" aria-live="polite"></div>
+<div id="teriak"></div>
+<div id="ajar" hidden></div>
+
+<main id="menu">
+  <header>
+    <h1>Kabur, Udin!</h1>
+    <p>Udin ketahuan metik mangga Pak RT. Lari!</p>
+  </header>
+  <div class="bawah">
+    <div class="dompet"><span>Rekor <b id="mrekor">0</b></span><span class="uang"><img alt=""><b id="mduit">Rp0</b></span></div>
+    <button id="main" class="besar">Lari!</button>
+    <nav>
+      <button data-buka="toko">Toko</button>
+      <button data-buka="misi">Misi</button>
+      <button data-buka="cara">Cara main</button>
+      <button id="suara" aria-pressed="true">Suara: nyala</button>
+    </nav>
+  </div>
+</main>
+
+<section id="toko" class="lembar" hidden>
+  <header><h2>Toko Bu Sri</h2><span class="uang"><img alt=""><b id="tduit">Rp0</b></span><button class="tutup" aria-label="Tutup">Tutup</button></header>
+  <h3>Tokoh</h3><div id="ltokoh" class="rak"></div>
+  <h3>Bekal</h3><div id="lbekal" class="daftar"></div>
+</section>
+<section id="misi" class="lembar" hidden>
+  <header><h2>Misi</h2><button class="tutup" aria-label="Tutup">Tutup</button></header>
+  <p id="mket"></p><div id="lmisi" class="daftar"></div>
+</section>
+<section id="cara" class="lembar" hidden>
+  <header><h2>Cara main</h2><button class="tutup" aria-label="Tutup">Tutup</button></header>
+  <div class="gerak">
+    <div><b>Pindah jalur</b><span>Usap kiri atau kanan</span><kbd>←</kbd><kbd>→</kbd></div>
+    <div><b>Lompat</b><span>Usap ke atas</span><kbd>↑</kbd><kbd>Spasi</kbd></div>
+    <div><b>Seluncur</b><span>Usap ke bawah</span><kbd>↓</kbd></div>
+    <div><b>Kuda lumping</b><span>Ketuk dua kali. Tahan satu tabrakan</span><kbd>K</kbd></div>
+  </div>
+  <div id="lbenda" class="daftar"></div>
+</section>
+
+<section id="henti" class="kotak" hidden>
+  <h2>Istirahat dulu</h2>
+  <button id="lanjut" class="besar">Lanjut</button>
+  <div class="baris"><button id="suara2">Suara: nyala</button><button id="pulang1">Menyerah</button></div>
+</section>
+<section id="usai" class="kotak" hidden>
+  <h2 id="ujudul">Ketangkep!</h2>
+  <p id="ucerita"></p>
+  <div class="angka"><div><span>Skor</span><b id="uskor">0</b></div><div><span>Jarak</span><b id="ujarak">0 m</b></div><div><span>Dapat</span><b id="uduit">Rp0</b></div></div>
+  <p id="urekor"></p>
+  <button id="kopi" class="besar kuning"></button>
+  <button id="lagi" class="besar">Lari lagi</button>
+  <div class="baris"><button id="utoko">Toko</button><button id="pulang2">Menu</button></div>
+</section>
+
+<div id="muat"><b>Kabur, Udin!</b><span id="mpesan">Pak RT lagi pakai sarung…</span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="seni.js"></script>
+<script src="suara.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
