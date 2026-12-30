@@ -391,7 +391,13 @@ async function awal() {
   siapkan(); ukuran(); addEventListener('resize', ukuran); Suara.bisu(S.bisu); gen = 1e9; genUbin = -20; bangunJalan(); segarHuruf(); tampil();
   latar[0].material.opacity = 1; adegan.fog.color.copy(warnaL[0][1]); $('muat').style.opacity = 0; setTimeout(() => $('muat').remove(), 350); requestAnimationFrame(putaran);
 }
-awal().catch((e) => { console.error(e); $('mpesan').textContent = 'Game tidak bisa dibuka. Periksa koneksi internet dan pastikan WebGL aktif, lalu muat ulang.'; });
+awal().catch((e) => { console.error(e); $('mpesan').textContent = 'Game tidak bisa dibuka. Pastikan browser (atau Android System WebView) sudah versi terbaru dan WebGL aktif, lalu buka lagi.'; });
+
+/* Tombol kembali Android. Hasil false berarti sudah di menu utama dan aplikasi boleh ditutup. */
+window.tombolKembali = () => {
+  if (lembarBuka) tutupLembar(); else if (mode === 'main') jeda(); else if (mode === 'jeda') lanjut(); else if (mode === 'usai') keMenu(); else if (mode === 'menu') return false;
+  return true;
+};
 
 /* Pegangan untuk pengujian otomatis */
 window.Permainan = { mulai, get k() { return { mode, jarak, kec, skor, koinLari, kejar, kebal, kudaT, daya, sebab, p, rintangan, info: r3 && r3.info.render }; }, geser, lompat, runduk, langkah: (n) => { for (let i = 0; i < n && mode === 'main'; i++) langkah(1 / 60); }, lompatKe: (s) => { bersih(); jarak = s; gen = s + 30; genUbin = Math.floor(s / UBIN) * UBIN - 20; bangunJalan(); bangunRintangan(); }, beri: (n) => ambil({ n }), abadi: (t) => { kebal = t; } };

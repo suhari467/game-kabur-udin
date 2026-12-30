@@ -1,3 +1,8 @@
+/* Huruf dan pustaka disimpan di folder pustaka/ supaya game jalan tanpa internet */
+@font-face{font-family:Chango;src:url(pustaka/chango-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";font-weight:500;src:url(pustaka/baloo-2-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";font-weight:700;src:url(pustaka/baloo-2-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(pustaka/baloo-2-latin-800-normal.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -101,3 +106,7 @@ kbd{display:inline-block;background:#fff;color:var(--ink);border-radius:6px;padd
 #muat b{font:400 clamp(34px,9vw,60px)/1 Chango,sans-serif;color:var(--kuning)}
 @media(prefers-reduced-motion:reduce){#spanduk,#teriak,#kilat{transition:none}}
 @media(max-height:520px){#ajar{bottom:auto;top:62px;font-size:18px;padding:7px 16px}}
+/* Area aman (lubang kamera, poni layar). Nilainya diisi aplikasi Android, di browser biasa 0 */
+#hud{inset:var(--aman-atas,0px) var(--aman-kanan,0px) var(--aman-bawah,0px) var(--aman-kiri,0px)}
+#menu{inset:var(--aman-atas,0px) var(--aman-kanan,0px) var(--aman-bawah,0px) var(--aman-kiri,0px)}
+.lembar{padding-bottom:calc(22px + var(--aman-bawah,0px))}

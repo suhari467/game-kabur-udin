@@ -1,0 +1,66 @@
+plugins { id 'com.android.application' }
+
+// Kunci rilis dibaca dari android/keystore.properties (tidak disimpan di repo).
+// Kalau tidak ada, APK ditandatangani kunci debug: cukup untuk dicoba, tidak bisa untuk Play Store.
+def berkasKunci = rootProject.file('keystore.properties')
+def kunci = new Properties()
+if (berkasKunci.exists()) berkasKunci.withInputStream { kunci.load(it) }
+
+android {
+    namespace 'id.kaburudin.game'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'id.kaburudin.game'   // tidak bisa diganti setelah terbit di Play Store
+        minSdk 26                           // Android 8.0
+        targetSdk 36
+        versionCode 1                       // naikkan 1 setiap rilis baru
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        if (berkasKunci.exists()) {
+            rilis {
+                storeFile rootProject.file(kunci['storeFile'])
+                storePassword kunci['storePassword']
+                keyAlias kunci['keyAlias']
+                keyPassword kunci['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig berkasKunci.exists() ? signingConfigs.rilis : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Isi game disalin dari akar repo setiap kali build, jadi sumbernya hanya satu.
+abstract class SalinGame extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSumber()
+    @Internal abstract DirectoryProperty getAkar()
+    @OutputDirectory abstract DirectoryProperty getHasil()
+    @javax.inject.Inject abstract FileSystemOperations getFs()
+    @TaskAction void salin() {
+        fs.sync {
+            from(akar) { include 'index.html', '*.css', '*.js', 'pustaka/**' }
+            into hasil.dir('game')
+        }
+    }
+}
+def salinGame = tasks.register('salinGame', SalinGame) {
+    akar = rootProject.layout.projectDirectory.dir('..')
+    sumber.from(fileTree(rootProject.file('..')) { include 'index.html', '*.css', '*.js', 'pustaka/**' })
+}
+androidComponents.onVariants(androidComponents.selector().all()) { v ->
+    v.sources.assets.addGeneratedSourceDirectory(salinGame) { it.hasil }
+}
