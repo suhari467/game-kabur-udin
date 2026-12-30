@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nama">Kabur, Udin!</string>
+    <string name="gagal">Game berhenti. Perbarui Android System WebView di Play Store, lalu coba lagi.</string>
     <color name="merah">#D7261E</color>
     <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/merah</item>

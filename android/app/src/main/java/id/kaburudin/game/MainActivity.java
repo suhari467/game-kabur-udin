@@ -6,8 +6,10 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.DisplayCutout;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
@@ -17,6 +19,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 
 import java.io.ByteArrayInputStream;
@@ -31,6 +34,8 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private String areaAman = "";
+    private int gagal;
+    private long gagalAkhir;
 
     @Override
     protected void onCreate(Bundle simpanan) {
@@ -95,9 +100,19 @@ public class MainActivity extends Activity {
 
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-            // Mesin web dimatikan sistem (biasanya kehabisan memori): buka ulang, jangan sampai aplikasi macet.
+            // Mesin web mati (biasanya kehabisan memori): buka ulang. Kalau berulang, menyerah dengan pesan
+            // yang jelas daripada memuat ulang tanpa henti.
+            ((ViewGroup) v.getParent()).removeView(v);
             v.destroy();
-            if (v == web && !isFinishing()) pasangWeb();
+            long kini = SystemClock.elapsedRealtime();
+            gagal = kini - gagalAkhir < 60_000 ? gagal + 1 : 1;
+            gagalAkhir = kini;
+            if (gagal <= 2) {
+                pasangWeb();
+            } else {
+                Toast.makeText(MainActivity.this, R.string.gagal, Toast.LENGTH_LONG).show();
+                finish();
+            }
             return true;
         }
     }
